@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WaterWatch - Report unsafe water in your community</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>WaterWatch</h1>
+      <p>Report unsafe water in your community and track whether it gets fixed. Built for UN SDG 6: Clean Water and Sanitation.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="stats" class="stats" aria-label="Summary"></section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Report a water problem</h2>
+        <form id="reportForm" novalidate>
+          <label>Location
+            <input id="location" type="text" placeholder="Area, street or landmark">
+          </label>
+          <label>Type of problem
+            <select id="issueType">
+              <option value="">Choose one</option>
+              <option>Bad smell or taste</option>
+              <option>Dirty or muddy water</option>
+              <option>Contaminated source</option>
+              <option>Pipe leakage</option>
+              <option>No water supply</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>How serious is it?
+            <select id="severity">
+              <option value="">Choose one</option>
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+            </select>
+          </label>
+          <label>What did you notice?
+            <textarea id="description" rows="3" placeholder="Describe the problem and how long it has been happening"></textarea>
+          </label>
+          <label>Your name (optional)
+            <input id="reporterName" type="text" placeholder="Leave empty to report anonymously">
+          </label>
+          <p id="formMsg" class="msg" role="status"></p>
+          <button type="submit">Submit report</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="listHead">
+          <h2>Community reports</h2>
+          <div class="filters">
+            <select id="fStatus" aria-label="Filter by status">
+              <option value="">All statuses</option>
+              <option>Open</option>
+              <option>In Progress</option>
+              <option>Resolved</option>
+            </select>
+            <select id="fSeverity" aria-label="Filter by severity">
+              <option value="">All severities</option>
+              <option>High</option>
+              <option>Medium</option>
+              <option>Low</option>
+            </select>
+          </div>
+        </div>
+        <div id="reports"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Problems by type</h2>
+      <div id="breakdown"></div>
+    </section>
+
+    <section class="card tips">
+      <h2>What you can do right now</h2>
+      <ul>
+        <li>Boil water for at least one minute before drinking if it looks cloudy or smells unusual.</li>
+        <li>Store drinking water in clean, covered containers and wash them regularly.</li>
+        <li>Keep children away from water sources that smell of sewage.</li>
+        <li>Report the problem here so that the local authority and neighbours can see it.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap foot">WaterWatch - Full Stack Development Final Project - SDG 6</footer>
+  <script src="app.js"></script>
+</body>
+</html>
